@@ -1,6 +1,6 @@
 # LangChain 学习脚手架
 
-面向 Java 背景开发者的 LangChain **1.0** 分章示例仓库：从 Hello World 到 Model I/O、六种模型调用、提示词模板、多轮对话记忆。每章配有可运行脚本与独立 README，按目录循序渐进即可复习。
+面向 Java 背景开发者的 LangChain **1.0** 分章示例仓库：从 Hello World 到 Model I/O、六种模型调用、提示词模板、多轮对话记忆、工具调用。每章配有可运行脚本与独立 README，按目录循序渐进即可复习。
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![LangChain](https://img.shields.io/badge/LangChain-1.0.0-green)
@@ -14,6 +14,7 @@
 | 3 | [03_invoke](03_invoke/) | `invoke` / `stream` / `batch` 等六种入口 | Predict |
 | 4 | [04_prompt](04_prompt/) | `PromptTemplate`、`ChatPromptTemplate` | Format |
 | 5 | [05_memory](05_memory/) | 多轮记忆、`RunnableWithMessageHistory` | Format + Chains |
+| 6 | [06_tools](06_tools/) | `@tool`、`bind_tools`、OpenWeather 手动链 | Chains + Agents 认脸 |
 
 ```mermaid
 flowchart LR
@@ -21,6 +22,7 @@ flowchart LR
     ch2 --> ch3[03_Invoke]
     ch3 --> ch4[04_Prompt]
     ch4 --> ch5[05_Memory]
+    ch5 --> ch6[06_Tools]
 ```
 
 ## LangChain 版本选择：0.3 风格 vs 1.0
@@ -111,12 +113,13 @@ DEEPSEEK_TEMPERATURE=1.0
 
 | 变量 | 用途 | 涉及章节 |
 |------|------|----------|
-| `DEEPSEEK_API_KEY` | DeepSeek API Key | 第 1–5 章 |
-| `DEEPSEEK_BASE_URL` | DeepSeek 接口地址 | 第 1–5 章 |
-| `DEEPSEEK_MODEL` | 模型名，默认 `deepseek-chat` | 第 1–5 章 |
-| `DEEPSEEK_TEMPERATURE` | 温度，默认 `1.0`（第 5 章 Memory 示例可用 `0.0`） | 第 1–5 章 |
+| `DEEPSEEK_API_KEY` | DeepSeek API Key | 第 1–6 章 |
+| `DEEPSEEK_BASE_URL` | DeepSeek 接口地址 | 第 1–6 章 |
+| `DEEPSEEK_MODEL` | 模型名，默认 `deepseek-chat` | 第 1–6 章 |
+| `DEEPSEEK_TEMPERATURE` | 温度，默认 `1.0`（第 5 章 Memory 示例可用 `0.0`） | 第 1–6 章 |
 | `REDIS_URL` | Redis 连接（可选） | 第 5 章 Redis 示例 |
 | `QWEN_API_KEY` | 通义千问密钥（可选） | 第 2 章多厂商示例 |
+| `OPENWEATHER_API_KEY` | OpenWeather 天气 API Key | 第 6 章天气 Tool |
 
 > `.env` 已在 `.gitignore` 中，请勿提交真实密钥。
 
@@ -133,9 +136,9 @@ python 01_helloworld\LangChainV1.0.py
 |------|------|--------------|
 | **Models** | 与 LLM / Chat 模型对话 | 第 1–3 章 |
 | **Prompts** | 模板化提示词 | 第 4 章 |
-| **Chains** | 多步流水线 | 第 5 章（`prompt \| llm \| parser`） |
+| **Chains** | 多步流水线 | 第 5–6 章（`prompt \| llm \| parser`、Tool 链） |
 | **Memory** | 多轮对话上下文 | 第 5 章 |
-| **Agents** | 模型决定调哪个 Tool | 后续扩展 |
+| **Agents** | 模型决定调哪个 Tool | 第 6 章（手动 Tool 链） |
 | **Indexes** | 文档加载、向量检索（RAG） | 后续扩展 |
 
 官方 [Component architecture](https://docs.langchain.com/oss/python/langchain/component-architecture) 与经典「六大组件」并非一一对应，但作为学习地图足够用。
@@ -147,6 +150,7 @@ python 01_helloworld\LangChainV1.0.py
 - [第 3 章：六种模型调用](03_invoke/README.md)
 - [第 4 章：提示词模板](04_prompt/README.md)
 - [第 5 章：对话记忆](05_memory/README.md)
+- [第 6 章：工具调用](06_tools/README.md)
 
 ## 依赖（固定版本）
 
@@ -159,6 +163,7 @@ python 01_helloworld\LangChainV1.0.py
 | openai | 1.109.1 |
 | redis | 5.3.1 |
 | loguru | >= 0.7.0 |
+| httpx | 0.28.1 |
 
 ## 官方文档
 

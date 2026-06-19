@@ -16,6 +16,9 @@
     # Redis（第五章 Memory 可选）
     REDIS_URL=redis://localhost:26379
 
+    # OpenWeather（第六章天气查询 Tool）
+    OPENWEATHER_API_KEY=你的密钥
+
 子目录脚本在 `import settings` 前，将项目根目录加入 sys.path，或调用 `settings.ensure_root_on_path()`。
 """
 from __future__ import annotations
@@ -64,6 +67,11 @@ QWEN_BASE_URL = _getenv(
 )
 
 # ---------------------------------------------------------------------------
+# OpenWeather（第六章天气查询 Tool）
+# ---------------------------------------------------------------------------
+OPENWEATHER_API_KEY = _getenv("OPENWEATHER_API_KEY")
+
+# ---------------------------------------------------------------------------
 # Redis（第五章 Memory 可选）
 # ---------------------------------------------------------------------------
 REDIS_URL = _getenv("REDIS_URL", default="redis://localhost:26379")
@@ -83,6 +91,14 @@ def require_api_key() -> str:
             "环境变量 DEEPSEEK_API_KEY 未配置，请在项目根目录创建 .env 并填入密钥"
         )
     return DEEPSEEK_API_KEY
+
+
+def require_openweather_api_key() -> str:
+    if not OPENWEATHER_API_KEY:
+        raise ValueError(
+            "环境变量 OPENWEATHER_API_KEY 未配置，请在项目根目录 .env 中填入 OpenWeather 密钥"
+        )
+    return OPENWEATHER_API_KEY
 
 
 def require_qwen_api_key() -> str:
